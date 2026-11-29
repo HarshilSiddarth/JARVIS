@@ -1,4 +1,7 @@
 from jarvis.memory import MemoryStore
+from jarvis.intent_router import IntentRouter
+from datetime import datetime
+
 
 class JarvisAssistant:
 
@@ -9,55 +12,76 @@ class JarvisAssistant:
             else MemoryStore()
         )
 
+        self.router = IntentRouter()
+
     def respond(self, user_text):
 
-        raw = user_text.strip()
-        command = raw.lower()
+        result = self.router.route(user_text)
 
-        if not raw:
-            return "Please enter a command."
+        intent = result["intent"]
 
-        if command in {"help", "/help"}:
+        # Empty input
+        if intent == "empty":
+            return "Please enter something."
+
+        # Help
+        if intent == "help":
             return (
-                "Available commands:\n"
-                "remember <key> = <value>\n"
-                "recall <key>\n"
-                "list memory\n"
-                "forget <key>\n"
-                "exit"
+                "Here are some things I can do:\n"
+                "Say hello to me.\n"
+                "Ask me the time.\n"
+                "Remember information.\n"
+                "Recall saved information.\n"
+                "Show or forget memory."
             )
 
-        if command.startswith("remember "):
+        # Greeting
+        if intent == "greeting":
+            return "Hello! Nice to hear from you."
 
-            payload = raw[len("remember "):]
+        # General conversation
+        if intent == "how_are_you":
+            return "I'm doing great! All systems are running smoothly."
 
-            if "=" not in payload:
-                return "Use: remember <key> = <value>"
+        # Time
+        if intent == "time":
+            current_time = datetime.now().strftime("%I:%M %p")
+            return f"The current time is {current_time}."
 
-            key, value = payload.split("=", 1)
+        # Remember
+        if intent == "remember":
+
+            key = result["key"]
+            value = result["value"]
 
             try:
                 self.memory.remember(key, value)
             except ValueError as exc:
                 return str(exc)
 
-            return f"Saved locally: {key.strip()}."
+            return f"I've remembered that your {key} is {value}."
 
-        if command.startswith("recall "):
+        # Invalid remember command
+        if intent == "invalid_remember":
+            return "Please tell me what you want me to remember."
 
-            key = raw[len("recall "):].strip()
+        # Recall
+        if intent == "recall":
+
+            key = result["key"]
 
             if not key:
-                return "Please provide a memory key."
+                return "Please specify what you want me to recall."
 
             value = self.memory.recall(key)
 
             if value is None:
-                return f"I don't remember '{key}'."
+                return f"I don't remember {key}."
 
-            return f"{key}: {value}"
+            return f"Your {key} is {value}."
 
-        if command == "list memory":
+        # List memory
+        if intent == "list_memory":
 
             saved = self.memory.all()
 
@@ -65,22 +89,24 @@ class JarvisAssistant:
                 return "Your memory is currently empty."
 
             entries = [
-                f"- {key}: {value}"
+                f"{key}: {value}"
                 for key, value in saved.items()
             ]
 
-            return "Saved memory:\n" + "\n".join(entries)
+            return "Here is what I remember:\n" + "\n".join(entries)
 
-        if command.startswith("forget "):
+        # Forget memory
+        if intent == "forget":
 
-            key = raw[len("forget "):].strip()
+            key = result["key"]
 
             if not key:
-                return "Please provide a memory key."
+                return "Please specify what you want me to forget."
 
             if self.memory.forget(key):
-                return f"Forgot '{key}'."
+                return f"I've forgotten {key}."
 
-            return f"No memory found for '{key}'."
+            return f"I couldn't find {key} in my memory."
 
-        return "I don't understand that command yet. Type 'help'."
+        # Unknown command
+        return "I'm not sure how to respond to that yet."

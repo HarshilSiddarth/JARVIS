@@ -13,8 +13,8 @@ def main():
     speech = SpeechService()
 
     print("=" * 40)
-    print("       JARVIS v0.2")
-    print("       Voice Assistant")
+    print("       JARVIS v0.3")
+    print("       Intelligent Voice Assistant")
     print("=" * 40)
 
     greeting = "Hello! JARVIS is online."

@@ -49,3 +49,51 @@ module, then evaluate microphone input.
 - Enhance conversational responses.
 - Introduce more flexible command handling.
 - Improve error handling and test coverage.
+
+# JARVIS v0.3 – Intent Recognition and Natural Language Commands
+
+**Date:** 29 November 2026  
+**Status:** Completed
+
+### Goal
+Improve JARVIS's ability to understand user commands expressed in natural language.
+
+### Features Implemented
+- Created a modular Intent Router (`jarvis/intent_router.py`).
+- Added greeting and conversational intent recognition.
+- Added time-related command recognition.
+- Implemented natural-language memory commands.
+- Added support for remembering, recalling, listing and forgetting information.
+- Added automatic normalization of memory keys.
+- Integrated Intent Router with the Assistant coordinator.
+- Updated application version banner to JARVIS v0.3.
+
+### Example Commands
+- "Hello Jarvis"
+- "How are you?"
+- "What time is it?"
+- "Remember that my favourite language is Python."
+- "What is my favourite language?"
+- "Show memory"
+- "Forget favorite_language"
+
+### Testing and Verification
+- Created `tests/test_intent_router.py`.
+- Updated speech tests to match Windows SAPI.
+- Added validation for invalid speech input.
+- Verified natural-language commands through the application.
+- Successfully executed the complete unit test suite.
+
+**Test Results: 18/18 PASSED**
+
+### Technical Improvements
+- Separated command recognition from assistant response handling.
+- Improved code modularity.
+- Added automated tests for intent recognition.
+- Maintained compatibility with existing memory and speech functionality.
+
+### Next Milestone: JARVIS v0.4
+- Improve conversational intelligence.
+- Introduce more flexible language understanding.
+- Explore LLM integration.
+- Improve context awareness and multi-turn conversations.
