@@ -1,30 +1,23 @@
-from jarvis.memory import MemoryStore
-from jarvis.intent_router import IntentRouter
+
 from datetime import datetime
 
+from jarvis.memory import MemoryStore
+from jarvis.intent_router import IntentRouter
 
 class JarvisAssistant:
 
     def __init__(self, memory_store=None):
-        self.memory = (
-            memory_store
-            if memory_store is not None
-            else MemoryStore()
-        )
-
+        self.memory = memory_store or MemoryStore()
         self.router = IntentRouter()
 
     def respond(self, user_text):
 
         result = self.router.route(user_text)
-
         intent = result["intent"]
 
-        # Empty input
         if intent == "empty":
             return "Please enter something."
 
-        # Help
         if intent == "help":
             return (
                 "Here are some things I can do:\n"
@@ -35,23 +28,19 @@ class JarvisAssistant:
                 "Show or forget memory."
             )
 
-        # Greeting
         if intent == "greeting":
             return "Hello! Nice to hear from you."
 
-        # General conversation
         if intent == "how_are_you":
             return "I'm doing great! All systems are running smoothly."
 
-        # Time
         if intent == "time":
             current_time = datetime.now().strftime("%I:%M %p")
             return f"The current time is {current_time}."
 
-        # Remember
         if intent == "remember":
 
-            key = result["key"]
+            key = self.router.normalize_key(result["key"])
             value = result["value"]
 
             try:
@@ -59,16 +48,14 @@ class JarvisAssistant:
             except ValueError as exc:
                 return str(exc)
 
-            return f"I've remembered that your {key} is {value}."
+            return f"I've remembered that {key} is {value}."
 
-        # Invalid remember command
         if intent == "invalid_remember":
             return "Please tell me what you want me to remember."
 
-        # Recall
         if intent == "recall":
 
-            key = result["key"]
+            key = self.router.normalize_key(result["key"])
 
             if not key:
                 return "Please specify what you want me to recall."
@@ -80,7 +67,6 @@ class JarvisAssistant:
 
             return f"Your {key} is {value}."
 
-        # List memory
         if intent == "list_memory":
 
             saved = self.memory.all()
@@ -95,10 +81,9 @@ class JarvisAssistant:
 
             return "Here is what I remember:\n" + "\n".join(entries)
 
-        # Forget memory
         if intent == "forget":
 
-            key = result["key"]
+            key = self.router.normalize_key(result["key"])
 
             if not key:
                 return "Please specify what you want me to forget."
@@ -108,5 +93,4 @@ class JarvisAssistant:
 
             return f"I couldn't find {key} in my memory."
 
-        # Unknown command
         return "I'm not sure how to respond to that yet."

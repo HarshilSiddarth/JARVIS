@@ -97,3 +97,31 @@ Improve JARVIS's ability to understand user commands expressed in natural langua
 - Introduce more flexible language understanding.
 - Explore LLM integration.
 - Improve context awareness and multi-turn conversations.
+
+## JARVIS v0.3 – Intent Recognition and Integration
+
+Date: 6 December 2026
+
+### Objective
+Integrate intent recognition into the main assistant.
+
+### Implemented
+- IntentRouter integration
+- Greeting recognition
+- Time request recognition
+- Natural-language memory commands
+- Memory key normalization
+- Improved command routing
+
+### Testing
+- Intent classification tests
+- Assistant integration tests
+- Persistent memory verification
+- Voice response verification
+
+### Architecture
+app.py -> JarvisAssistant -> IntentRouter
+                           -> MemoryStore
+
+### Status
+Update after successful testing.
