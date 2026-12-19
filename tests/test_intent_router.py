@@ -76,6 +76,34 @@ class TestIntentRouter(unittest.TestCase):
 
         self.assertEqual(result["intent"], "empty")
 
+    def test_invalid_remember(self):
+        result = self.router.route("remember")
+
+        self.assertEqual(
+            result["intent"],
+            "invalid_remember"
+        )
+
+    def test_remember_without_value(self):
+        result = self.router.route(
+            "remember that my favourite language is"
+        )
+
+        self.assertEqual(
+            result["intent"],
+            "invalid_remember"
+        )
+
+    def test_empty_recall_key(self):
+        result = self.router.route("recall ")
+
+        self.assertEqual(result["intent"], "recall")
+        self.assertEqual(result["key"], "")
+    def test_empty_forget_key(self):
+        result = self.router.route("forget ")
+
+        self.assertEqual(result["intent"], "forget")
+        self.assertEqual(result["key"], "")
 
 if __name__ == "__main__":
     unittest.main()

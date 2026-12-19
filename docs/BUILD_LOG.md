@@ -125,3 +125,32 @@ app.py -> JarvisAssistant -> IntentRouter
 
 ### Status
 Update after successful testing.
+
+## Session 04 – Command Experience Improvements
+
+**Version:** v0.3
+
+### Improvements
+
+1. Improved handling of empty user input.
+2. Added explicit handling for invalid remember commands.
+3. Improved recognition of recall commands with empty keys.
+4. Improved recognition of forget commands with empty keys.
+5. Maintained deterministic command recognition.
+6. Added additional unit tests for invalid and incomplete commands.
+
+### Testing
+
+- Empty input recognition: Passed
+- Unknown command recognition: Passed
+- Invalid remember handling: Passed
+- Empty recall key handling: Passed
+- Empty forget key handling: Passed
+
+### Outcome
+
+JARVIS now handles incomplete and unsupported commands more consistently without executing invalid memory operations.
+
+### Next Milestone
+
+v0.4 – Contextual Conversation Memory.

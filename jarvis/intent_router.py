@@ -55,9 +55,9 @@ class IntentRouter:
             return {"intent": "time"}
 
         # Remember: existing command format
-        if command.startswith("remember "):
+        if command.startswith("remember"):
 
-            payload = text[len("remember "):]
+            payload = text[len("remember"):]
 
             if "=" in payload:
                 key, value = payload.split("=", 1)
@@ -85,9 +85,9 @@ class IntentRouter:
             return {"intent": "invalid_remember"}
 
         # Recall
-        if command.startswith("recall "):
+        if command.startswith("recall"):
 
-            key = text[len("recall "):].strip()
+            key = text[len("recall"):].strip()
 
             return {
                 "intent": "recall",
@@ -118,9 +118,9 @@ class IntentRouter:
             return {"intent": "list_memory"}
 
         # Forget memory
-        if command.startswith("forget "):
+        if command.startswith("forget"):
 
-            key = text[len("forget "):].strip()
+            key = text[len("forget"):].strip()
 
             return {
                 "intent": "forget",
