@@ -2,6 +2,7 @@ from datetime import datetime
 
 from jarvis.memory import MemoryStore
 from jarvis.intent_router import IntentRouter
+from jarvis.conversation_memory import ConversationMemory
 
 
 class JarvisAssistant:
@@ -14,6 +15,7 @@ class JarvisAssistant:
         )
 
         self.router = IntentRouter()
+        self.conversation = ConversationMemory()
 
     def respond(self, user_text):
 
@@ -21,9 +23,24 @@ class JarvisAssistant:
 
         intent = result["intent"]
 
-        # Empty input
+        # Handle empty input
         if intent == "empty":
             return "Please enter something."
+
+        # Store user's message
+        self.conversation.add_message("user", user_text)
+
+        # Generate assistant response
+        response = self._process_command(result)
+
+        # Store assistant's response
+        self.conversation.add_message("assistant", response)
+
+        return response
+
+    def _process_command(self, result):
+
+        intent = result["intent"]
 
         # Help
         if intent == "help":

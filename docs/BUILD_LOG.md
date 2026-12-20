@@ -154,3 +154,99 @@ JARVIS now handles incomplete and unsupported commands more consistently without
 ### Next Milestone
 
 v0.4 – Contextual Conversation Memory.
+
+# JARVIS Build Log
+
+## Session 03 – JARVIS v0.4: Contextual Conversation Memory
+
+**Date:** 20 December 2026  
+**Version:** v0.4  
+**Focus:** Implementing short-term conversation memory and integrating it with the JARVIS assistant.
+
+### 1. Objective
+
+The objective of this session was to introduce conversation history so that JARVIS could maintain a record of recent user messages and assistant responses.
+
+### 2. Concepts Learned
+
+- Difference between short-term and long-term memory.
+- Short-term memory stores recent conversation messages temporarily.
+- Long-term memory stores information persistently across sessions.
+- Conversation history uses roles to distinguish user messages from assistant responses.
+
+### 3. Implementation
+
+Created a new Python module:
+
+`jarvis/conversation_memory.py`
+
+Implemented the `ConversationMemory` class with the following methods:
+
+- `add_message(role, message)` – Stores a conversation message.
+- `get_history()` – Returns the complete conversation history.
+- `get_recent_messages(count)` – Retrieves recent messages.
+- `clear()` – Clears the conversation history.
+
+Additional functionality:
+
+- Message role validation.
+- Empty message validation.
+- Maximum history limit of 10 messages.
+- Automatic removal of older messages when the limit is exceeded.
+
+### 4. Assistant Integration
+
+Updated:
+
+`jarvis/assistant.py`
+
+Integrated `ConversationMemory` with the `JarvisAssistant` class.
+
+Introduced the following functionality:
+
+- Records user messages.
+- Processes user commands.
+- Records assistant responses.
+- Maintains the correct conversation sequence.
+- Separates conversation management from command processing using the `_process_command()` method.
+
+### 5. Testing and Verification
+
+Successfully performed the following manual tests:
+
+| Test | Result |
+|---|---|
+| Normal conversation storage | PASSED |
+| Multiple-message storage | PASSED |
+| Empty input handling | PASSED |
+| Unknown command handling | PASSED |
+| Maximum history limit | PASSED |
+| Clearing conversation history | PASSED |
+
+All six manual verification scenarios produced the expected results.
+
+### 6. Learning Outcomes
+
+- Understood how short-term conversation memory works.
+- Learned to maintain structured conversation history using Python dictionaries and lists.
+- Implemented message validation and history management.
+- Integrated a separate memory module into the main assistant.
+- Improved modularity by separating command processing and conversation management.
+
+### 7. Current Limitations
+
+Although JARVIS can store and retrieve conversation history, it does not yet understand contextual follow-up questions.
+
+For example, it cannot independently connect a previous statement such as "My name is Harshil" with a later question such as "What is my name?"
+
+Contextual interpretation will be developed in a subsequent stage.
+
+### 8. Next Steps
+
+- Run the complete automated test suite.
+- Verify existing v0.3 functionality.
+- Review and improve conversation memory.
+- Update project documentation.
+- Commit and push the v0.4 implementation to GitHub.
+
+**Session Status:** Conversation memory implementation and manual integration testing completed.
